@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Система{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Товары</div>
+        <div class="nav-menu">
+            <a href="/home" class="nav-item {% if request.url.path == '/home' %}active{% endif %}">🏠 Главная</a>
+            <a href="/dobavit" class="nav-item {% if request.url.path == '/dobavit' %}active{% endif %}">➕ Добавить</a>
+            <a href="/spisok" class="nav-item {% if request.url.path == '/spisok' %}active{% endif %}">📋 Все товары</a>
+            <a href="/naiti" class="nav-item {% if request.url.path == '/naiti' %}active{% endif %}">🔍 Найти</a>
+            <a href="/zaprosit" class="nav-item {% if request.url.path == '/zaprosit' %}active{% endif %}">💰 Запросить</a>
+            <a href="/udalit" class="nav-item {% if request.url.path == '/udalit' %}active{% endif %}">🗑️ Удалить</a>
+            <a href="/vyhod" class="nav-item logout">🚪 Выход</a>
+        </div>
+    </nav>
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', path='/script.js') }}"></script>
+</body>
+</html>

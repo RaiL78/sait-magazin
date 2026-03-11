@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showTab('login')">🔐 Вход</button>
+                <button class="tab-btn" onclick="showTab('register')">📝 Регистрация</button>
+            </div>
+
+            {% if error %}
+            <div class="alert error">❌ {{ error }}</div>
+            {% endif %}
+            {% if success %}
+            <div class="alert success">✅ {{ success }}</div>
+            {% endif %}
+
+            <!-- ВХОД -->
+            <form method="post" action="/login" id="login-form" class="auth-form">
+                <h2>С возвращением!</h2>
+                <div class="input-group">
+                    <input type="text" name="username" required>
+                    <label>Логин</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" required>
+                    <label>Пароль</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти →</button>
+            </form>
+
+            <!-- РЕГИСТРАЦИЯ -->
+            <form method="post" action="/register" id="register-form" class="auth-form" style="display:none">
+                <h2>Создать аккаунт</h2>
+                <div class="input-group">
+                    <input type="text" name="username" required minlength="3">
+                    <label>Придумайте логин</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" required minlength="6">
+                    <label>Придумайте пароль</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="confirm_password" required minlength="6">
+                    <label>Подтвердите пароль</label>
+                </div>
+                <button type="submit" class="btn btn-success">Зарегистрироваться ✓</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+            });
+        }
+    </script>
+</body>
+</html>

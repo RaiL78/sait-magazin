@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<nav class="navbar">
+    <div class="nav-brand">📦 Товары</div>
+    <div class="nav-menu">
+        <a href="/home">🏠 Главная</a>
+        <a href="/dobavit">➕ Добавить</a>
+        <a href="/spisok">📋 Все товары</a>
+        <a href="/users">👥 Пользователи</a>
+        <a href="/logs">📋 Логи</a>  <!-- ДОБАВИТЬ -->
+        <a href="/vyhod">🚪 Выход</a>
+    </div>
+</nav>
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="animate-title">📦 Система управления товарами</h1>
+        <p class="animate-subtitle">Удобное управление вашим складом</p>
+    </div>
+    <div class="cards-grid">
+        <a href="/dobavit" class="feature-card" data-aos="fade-up">
+            <div class="card-icon">➕</div>
+            <h3>Добавить товар</h3>
+            <p>Создайте новую запись в базе данных</p>
+            <div class="card-arrow">→</div>
+        </a>
+        <a href="/spisok" class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-icon">📋</div>
+            <h3>Все товары</h3>
+            <p>Просмотрите полный каталог</p>
+            <div class="card-arrow">→</div>
+        </a>
+        <a href="/naiti" class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-icon">🔍</div>
+            <h3>Найти</h3>
+            <p>Быстрый поиск по названию</p>
+            <div class="card-arrow">→</div>
+        </a>
+        <a href="/zaprosit" class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-icon">💰</div>
+            <h3>Запросить по цене</h3>
+            <p>Фильтрация по ценовому диапазону</p>
+            <div class="card-arrow">→</div>
+        </a>
+        <a href="/udalit" class="feature-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="card-icon">🗑️</div>
+            <h3>Удалить</h3>
+            <p>Управление удалением товаров</p>
+            <div class="card-arrow">→</div>
+        </a>
+    </div>
+</div>
+{% endblock %}

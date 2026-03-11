@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Журнал действий</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Товары</div>
+        <div class="nav-menu">
+            <a href="/home">🏠 Главная</a>
+            <a href="/users">👥 Пользователи</a>
+            <a href="/logs">📋 Логи</a>
+            <a href="/vyhod">🚪 Выход</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>📋 Журнал действий (аудит)</h2>
+                <form method="get" action="/logs/clear" onsubmit="return confirm('Очистить все логи?');">
+                    <button type="submit" class="btn btn-danger">🗑️ Очистить логи</button>
+                </form>
+            </div>
+
+            {% if logs %}
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Время</th>
+                            <th>Пользователь</th>
+                            <th>Действие</th>
+                            <th>Таблица</th>
+                            <th>Описание</th>
+                            <th>IP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td><span class="id-badge">{{ log.id }}</span></td>
+                            <td><code>{{ log.timestamp }}</code></td>
+                            <td><strong>{{ log.username }}</strong></td>
+                            <td>
+                                {% if log.action == 'create' %}
+                                <span class="badge badge-success">➕ Создание</span>
+                                {% elif log.action == 'update' %}
+                                <span class="badge badge-warning">✏️ Изменение</span>
+                                {% elif log.action == 'delete' %}
+                                <span class="badge badge-danger">🗑️ Удаление</span>
+                                {% elif log.action == 'search' %}
+                                <span class="badge badge-info">🔍 Поиск</span>
+                                {% elif log.action == 'filter' %}
+                                <span class="badge badge-info">💰 Фильтр</span>
+                                {% elif log.action == 'login' %}
+                                <span class="badge badge-success">🔐 Вход</span>
+                                {% elif log.action == 'logout' %}
+                                <span class="badge badge-secondary">🚪 Выход</span>
+                                {% elif log.action == 'upload' %}
+                                <span class="badge badge-info">📸 Загрузка</span>
+                                {% else %}
+                                <span class="badge">{{ log.action }}</span>
+                                {% endif %}
+                            </td>
+                            <td><code>{{ log.table_name }}</code></td>
+                            <td>{{ log.description }}</td>
+                            <td><small>{{ log.ip_address or '-' }}</small></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem; color: #666;">Всего записей: <strong>{{ logs|length }}</strong> (показаны последние 100)</p>
+            {% else %}
+            <div class="empty-state">
+                <p>😕 Логи пусты</p>
+                <p style="color: #999; margin-top: 0.5rem;">Действия пользователей будут отображаться здесь</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Запрос по цене{% endblock %}
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-header">
+        <div class="form-icon">💰</div>
+        <h2>Фильтр по цене</h2>
+    </div>
+    <form method="post" action="/zaprosit" class="modern-form">
+        <div class="form-row">
+            <div class="form-group">
+                <input type="number" name="min_price" step="0.01" min="0" required>
+                <label>Минимальная цена (₽)</label>
+                <span class="focus-border"></span>
+            </div>
+            <div class="form-group">
+                <input type="number" name="max_price" step="0.01" min="0">
+                <label>Максимальная цена (₽)</label>
+                <span class="focus-border"></span>
+                <small>Оставьте пустым для безлимита</small>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <span>💰 Показать</span>
+            </button>
+            <a href="/home" class="btn btn-secondary">❌ Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

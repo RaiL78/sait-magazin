@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удалить товар</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Товары</div>
+        <div class="nav-menu">
+            <a href="/home">🏠 Главная</a>
+            <a href="/dobavit">➕ Добавить</a>
+            <a href="/spisok">📋 Все товары</a>
+            <a href="/naiti">🔍 Найти</a>
+            <a href="/zaprosit">💰 Запросить</a>
+            <a href="/udalit">🗑️ Удалить</a>
+            <a href="/vyhod">🚪 Выход</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% if msg == 'deleted' %}
+        <div class="alert success">✅ Товар успешно удалён!</div>
+        {% endif %}
+
+        <div class="delete-wrapper">
+            <div class="card">
+                <h2>🗑️ Удаление товара</h2>
+                <p style="margin-bottom: 1.5rem; color: #666;">Выберите товар для удаления</p>
+
+                {% if items %}
+                <div class="delete-list">
+                    {% for item in items %}
+                    <div class="delete-item">
+                        <div class="item-info">
+                            <span class="item-id">#{{ item.id }}</span>
+                            <strong>{{ item.name }}</strong>
+                            <span class="item-price">{{ "%.2f"|format(item.price) }} ₽</span>
+                        </div>
+                        <form method="post" action="/udalit/{{ item.id }}" 
+                              onsubmit="return confirm('Вы уверены, что хотите удалить товар «{{ item.name }}»?');">
+                            <button type="submit" class="btn btn-danger">🗑️ Удалить</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>😕 Нет товаров для удаления</p>
+                    <a href="/dobavit" class="btn btn-primary" style="margin-top: 1rem;">➕ Добавить товар</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

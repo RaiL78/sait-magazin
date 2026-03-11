@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление пользователями</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Товары</div>
+        <div class="nav-menu">
+            <a href="/home">🏠 Главная</a>
+            <a href="/users">👥 Пользователи</a>
+            <a href="/vyhod">🚪 Выход</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% if msg == 'deleted' %}
+        <div class="alert success">✅ Пользователь удалён!</div>
+        {% elif msg == 'updated' %}
+        <div class="alert success">✅ Пользователь обновлён!</div>
+        {% endif %}
+
+        <div class="card">
+            <h2>👥 Управление пользователями</h2>
+
+            {% if users %}
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Логин</th>
+                            <th>Пароль (хэш)</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td><span class="id-badge">{{ user.id }}</span></td>
+                            <td><strong>{{ user.username }}</strong></td>
+                            <td><code style="font-size: 0.8rem; color: #666;">{{ user.password[:20] }}...</code></td>
+                            <td>
+                                <a href="/users/edit/{{ user.id }}" class="btn btn-sm btn-primary">✏️ Изменить</a>
+                                <form method="post" action="/users/delete/{{ user.id }}"
+                                      onsubmit="return confirm('Удалить пользователя {{ user.username }}?');"
+                                      style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">🗑️ Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem; color: #666;">Всего пользователей: <strong>{{ users|length }}</strong></p>
+            {% else %}
+            <div class="empty-state">
+                <p>😕 Нет зарегистрированных пользователей</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

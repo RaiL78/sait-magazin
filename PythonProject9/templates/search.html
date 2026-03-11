@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Найти товар{% endblock %}
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-header">
+        <div class="form-icon">🔍</div>
+        <h2>Поиск товара</h2>
+    </div>
+    <form method="post" action="/naiti" class="modern-form">
+        <div class="form-group">
+            <input type="text" name="query" required autocomplete="off" placeholder=" ">
+            <label>Введите название товара</label>
+            <span class="focus-border"></span>
+            <small>Поиск по частичному совпадению</small>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <span>🔍 Найти</span>
+            </button>
+            <a href="/home" class="btn btn-secondary">❌ Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

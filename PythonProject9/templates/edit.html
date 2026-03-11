@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.name }} - Редактирование</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Товары</div>
+        <div class="nav-menu">
+            <a href="/home">🏠 Главная</a>
+            <a href="/dobavit">➕ Добавить</a>
+            <a href="/spisok">📋 Все</a>
+            <a href="/naiti">🔍 Найти</a>
+            <a href="/zaprosit">💰 Цена</a>
+            <a href="/udalit">🗑️ Удалить</a>
+            <a href="/vyhod">🚪 Выход</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% if msg == 'created' %}
+        <div class="alert success">✅ Товар создан! Теперь добавьте изображения.</div>
+        {% elif msg == 'updated' %}
+        <div class="alert success">✅ Товар обновлен!</div>
+        {% elif msg == 'uploaded' %}
+        <div class="alert success">✅ Изображения загружены!</div>
+        {% elif msg == 'deleted' %}
+        <div class="alert success">✅ Изображение удалено!</div>
+        {% endif %}
+
+        <div class="product-page">
+            <div class="product-grid">
+                <div class="product-info">
+                    <div class="card">
+                        <h2>📦 Информация о товаре</h2>
+                        <form method="post" action="/product/{{ item.id }}/update" class="form">
+                            <div class="form-group">
+                                <label>ID товара</label>
+                                <input type="text" value="#{{ item.id }}" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Название *</label>
+                                <input type="text" name="name" value="{{ item.name }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Цена (₽) *</label>
+                                <input type="number" name="price" step="0.01" min="0" value="{{ item.price }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Описание</label>
+                                <textarea name="description" rows="4">{{ item.description or '' }}</textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+                                <a href="/spisok" class="btn btn-secondary">← Назад</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="product-images">
+                    <div class="card">
+                        <h2>📸 Загрузка изображений</h2>
+                        <form method="post" action="/product/{{ item.id }}/upload" enctype="multipart/form-data" class="upload-form">
+                            <div class="upload-area">
+                                <input type="file" name="files" multiple accept="image/*" id="fileInput" style="display:none" onchange="showFiles(this.files)">
+                                <div onclick="document.getElementById('fileInput').click()" style="cursor:pointer">
+                                    <div style="font-size:3rem;margin-bottom:1rem">📁</div>
+                                    <p>Нажмите для выбора файлов</p>
+                                    <small>Поддерживаются: JPG, PNG, GIF</small>
+                                </div>
+                            </div>
+                            <div id="fileList" style="margin-top:1rem"></div>
+                            <button type="submit" class="btn btn-success" id="uploadBtn" style="display:none;margin-top:1rem">
+                                📤 Загрузить изображения
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card" style="margin-top:1rem">
+                        <h2>🖼️ Изображения ({{ item.images|length }})</h2>
+                        {% if item.images %}
+                        <div class="images-grid">
+                            {% for image in item.images %}
+                            <div class="image-item">
+                                <img src="/uploads/products/{{ image.filename }}" alt="Image" style="width:100%;border-radius:8px">
+                                <form method="post" action="/product/{{ item.id }}/delete-image/{{ image.id }}" onsubmit="return confirm('Удалить?')" style="margin-top:0.5rem">
+                                    <button type="submit" class="btn btn-danger btn-sm">🗑️ Удалить</button>
+                                </form>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p style="text-align:center;color:#999;padding:2rem">Нет изображений</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    function showFiles(files) {
+        const list = document.getElementById('fileList');
+        const btn = document.getElementById('uploadBtn');
+        list.innerHTML = '';
+        if (files.length > 0) {
+            btn.style.display = 'inline-block';
+            for (let file of files) {
+                const div = document.createElement('div');
+                div.style.cssText = 'padding:0.5rem;background:#f0f0f0;margin:0.5rem 0;border-radius:4px';
+                div.textContent = file.name + ' (' + (file.size/1024).toFixed(1) + ' KB)';
+                list.appendChild(div);
+            }
+        }
+    }
+    </script>
+</body>
+</html>

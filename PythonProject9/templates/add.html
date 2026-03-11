@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Добавить товар{% endblock %}
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-header">
+        <div class="form-icon">➕</div>
+        <h2>Добавить новый товар</h2>
+    </div>
+    <form method="post" action="/dobavit" class="modern-form">
+        <div class="form-group">
+            <input type="text" name="name" required autocomplete="off">
+            <label>Название товара *</label>
+            <span class="focus-border"></span>
+        </div>
+        <div class="form-group">
+            <input type="number" name="price" step="0.01" min="0" required>
+            <label>Цена (₽) *</label>
+            <span class="focus-border"></span>
+        </div>
+        <div class="form-group">
+            <textarea name="description" rows="4"></textarea>
+            <label>Описание</label>
+            <span class="focus-border"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <span>💾 Сохранить</span>
+            </button>
+            <a href="/home" class="btn btn-secondary">❌ Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
